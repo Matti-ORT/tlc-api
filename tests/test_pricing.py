@@ -3,8 +3,8 @@ import pytest
 from app.pricing import PLANS, QuoteError, compute_quote
 
 
-def test_catalogue_contient_trois_plans():
-    assert set(PLANS) == {"starter", "team", "enterprise"}
+def test_catalogue_contient_4_plans():
+    assert set(PLANS) == {"starter", "team", "enterprise","edu"}
 
 
 def test_devis_mensuel_team():
@@ -31,3 +31,8 @@ def test_devis_arrondi_au_centime():
 def test_devis_invalide(plan, seats, billing):
     with pytest.raises(QuoteError):
         compute_quote(plan, seats, billing)
+
+def test_annuel_edu_30_sieges():
+    q = compute_quote("edu", 30, billing="yearly")
+    assert q.monthly_total == 120.0
+    assert q.yearly_total == 1224.0

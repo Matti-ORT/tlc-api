@@ -14,7 +14,7 @@ def test_health():
 def test_liste_des_plans():
     r = client.get("/api/plans")
     assert r.status_code == 200
-    assert [p["code"] for p in r.json()] == ["starter", "team", "enterprise"]
+    assert [p["code"] for p in r.json()] == ["starter", "team", "enterprise", "edu"]
 
 
 def test_plan_inconnu():
