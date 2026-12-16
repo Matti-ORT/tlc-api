@@ -1,0 +1,22 @@
+[project]
+name = "tlc-api"
+version = "0.1.0"
+description = "API de la plateforme TLC : catalogue des plans et devis d'abonnement"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.coverage.run]
+source = ["app"]
+
+[tool.coverage.report]
+show_missing = true
