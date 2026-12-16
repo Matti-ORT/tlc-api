@@ -1,6 +1,5 @@
 """API de la plateforme TLC : catalogue des plans et devis d'abonnement."""
 
-import json
 import os
 import sys
 
