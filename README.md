@@ -1,5 +1,7 @@
 # tlc-api
 
+[![CI](https://github.com/Matti-ORT/tlc-api/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Matti-ORT/tlc-api/actions/workflows/ci.yml)
+
 API de la plateforme TLC : catalogue des plans d'abonnement et calcul de devis.
 
 ## Lancer en local
