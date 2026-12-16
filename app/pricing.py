@@ -6,7 +6,7 @@ PLANS: dict[str, dict] = {
     "starter": {"code": "starter", "name": "Starter", "price_per_seat": 9.0, "max_seats": 10},
     "team": {"code": "team", "name": "Team", "price_per_seat": 7.5, "max_seats": 100},
     "enterprise": {"code": "enterprise", "name": "Enterprise", "price_per_seat": 6.0, "max_seats": 5000},
-    "edu" : {"code" :"edu","price_per_seat": 4.0,"max_seats": 500 }
+    "edu": {"code": "edu", "price_per_seat": 4.0, "max_seats": 500},
 }
 
 YEARLY_DISCOUNT = 0.15  # 15 % de remise pour un engagement annuel
