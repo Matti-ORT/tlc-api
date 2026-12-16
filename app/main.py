@@ -8,6 +8,8 @@ from pydantic import BaseModel, Field
 
 from app.pricing import PLANS, PROMO_CODES, QuoteError, compute_quote
 
+
+
 APP_VERSION = os.environ.get("APP_VERSION", "dev")
 APP_ENV = os.environ.get("APP_ENV", "local")
 
