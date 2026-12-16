@@ -8,7 +8,7 @@ PLANS: dict[str, dict] = {
     "enterprise": {"code": "enterprise", "name": "Enterprise", "price_per_seat": 6.0, "max_seats": 5000},
 }
 
-YEARLY_DISCOUNT = 0.15  # 15 % de remise pour un engagement annuel
+YEARLY_DISCOUNT = 0.2  # 20 % de remise pour un engagement annuel
 
 
 @dataclass(frozen=True)
@@ -28,7 +28,7 @@ def compute_quote(plan_code: str, seats: int, billing: str = "monthly") -> Quote
     """Calcule un devis pour un plan, un nombre de sièges et un mode de facturation.
 
     - `billing` vaut "monthly" ou "yearly".
-    - Le mode annuel applique une remise de 15 % sur douze mois.
+    - Le mode annuel applique une remise de 20 % sur douze mois.
     - Les montants sont arrondis au centime.
     """
     plan = PLANS.get(plan_code)
