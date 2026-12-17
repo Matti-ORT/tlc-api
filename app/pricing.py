@@ -48,17 +48,18 @@ def compute_quote(plan_code: str, seats: int, billing: str = "monthly") -> Quote
         yearly = round(yearly * (1 - YEARLY_DISCOUNT), 2)
     return Quote(plan=plan_code, seats=seats, billing=billing, monthly_total=monthly, yearly_total=yearly)
 
+
 PROMO_CODES: dict[str, dict] = {
     "LANCEMENT10": {"rate": 0.10, "plans": ("starter", "team"), "min_seats": 5},
     "PARTENAIRE20": {"rate": 0.20, "plans": ("team", "enterprise"), "min_seats": 20},
 }
- 
+
 MAX_TOTAL_DISCOUNT = 0.30  # remise annuelle et code promotionnel cumulés
- 
- 
+
+
 def apply_promo(quote: Quote, code: str | None) -> Quote:
     """Applique un code promotionnel à un devis annuel.
- 
+
     - Le code est insensible à la casse et aux espaces.
     - Il ne s'applique qu'à une facturation annuelle, aux plans autorisés, à partir d'un nombre
       minimal de sièges.
@@ -89,4 +90,3 @@ def apply_promo(quote: Quote, code: str | None) -> Quote:
         monthly_total=quote.monthly_total,
         yearly_total=yearly,
     )
-

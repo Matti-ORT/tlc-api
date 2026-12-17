@@ -43,6 +43,7 @@ def get_plan(code: str) -> dict:
         raise HTTPException(status_code=404, detail=f"plan inconnu : {code}")
     return plan
 
+
 @app.get("/api/promos")
 def list_promos() -> list[dict]:
     return [
@@ -68,5 +69,5 @@ def quote(req: QuoteRequest) -> dict:
         "billing": q.billing,
         "monthly_total": q.monthly_total,
         "yearly_total": q.yearly_total,
-        "promo": req.promo
+        "promo": req.promo,
     }
