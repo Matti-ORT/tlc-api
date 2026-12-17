@@ -41,7 +41,7 @@ jobs:
       - run: pytest --cov=app --cov-report=term --cov-report=xml --junitxml=rapport-tests.xml --cov-fail-under=80
       - name: Upload test reports
         if: always()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: rapports-python-${{ matrix.python-version }}
           path: |
