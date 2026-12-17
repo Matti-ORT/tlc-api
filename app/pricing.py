@@ -47,3 +47,46 @@ def compute_quote(plan_code: str, seats: int, billing: str = "monthly") -> Quote
     if billing == "yearly":
         yearly = round(yearly * (1 - YEARLY_DISCOUNT), 2)
     return Quote(plan=plan_code, seats=seats, billing=billing, monthly_total=monthly, yearly_total=yearly)
+
+
+PROMO_CODES: dict[str, dict] = {
+    "LANCEMENT10": {"rate": 0.10, "plans": ("starter", "team"), "min_seats": 5},
+    "PARTENAIRE20": {"rate": 0.20, "plans": ("team", "enterprise"), "min_seats": 20},
+}
+
+MAX_TOTAL_DISCOUNT = 0.30  # remise annuelle et code promotionnel cumulés
+
+
+def apply_promo(quote: Quote, code: str | None) -> Quote:
+    """Applique un code promotionnel à un devis annuel.
+
+    - Le code est insensible à la casse et aux espaces.
+    - Il ne s'applique qu'à une facturation annuelle, aux plans autorisés, à partir d'un nombre
+      minimal de sièges.
+    - La remise cumulée (annuelle + code) ne dépasse pas 30 %.
+    """
+    if code is None or code.strip() == "":
+        return quote
+    normalized = code.strip().upper()
+    promo = PROMO_CODES.get(normalized)
+    if promo is None:
+        raise QuoteError(f"code promotionnel inconnu : {code}")
+    if quote.billing != "yearly":
+        raise QuoteError("un code promotionnel s'applique à une facturation annuelle")
+    if quote.plan not in promo["plans"]:
+        raise QuoteError(f"le code {normalized} ne s'applique pas au plan {quote.plan}")
+    if quote.seats < promo["min_seats"]:
+        minimum = promo["min_seats"]
+        raise QuoteError(f"le code {normalized} demande au moins {minimum} sièges")
+    base_yearly = round(quote.monthly_total * 12, 2)
+    total_rate = YEARLY_DISCOUNT + promo["rate"]
+    if total_rate > MAX_TOTAL_DISCOUNT:
+        total_rate = MAX_TOTAL_DISCOUNT
+    yearly = round(base_yearly * (1 - total_rate), 2)
+    return Quote(
+        plan=quote.plan,
+        seats=quote.seats,
+        billing=quote.billing,
+        monthly_total=quote.monthly_total,
+        yearly_total=yearly,
+    )
