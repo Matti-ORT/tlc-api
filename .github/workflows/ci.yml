@@ -47,7 +47,7 @@ jobs:
             coverage.xml
             rapport-tests.xml
   audit:
-    name: Audit Dependencies
+    name: Audit des dépendances
     needs: lint
     runs-on: ubuntu-latest
     steps:
@@ -58,3 +58,4 @@ jobs:
           cache: pip
       - run: pip install -r requirements-dev.txt
       - run: pip install pip-audit
+      - run: pip-audit -r requirements.txt
