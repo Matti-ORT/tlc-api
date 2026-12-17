@@ -30,4 +30,5 @@ pytest --cov=app
 | GET | /health | État du service, version, environnement |
 | GET | /api/plans | Liste des plans |
 | GET | /api/plans/{code} | Détail d'un plan |
-| POST | /api/quote | Devis : `{"plan": "team", "seats": 12, "billing": "yearly"}` |
+| GET | /api/promos | Liste des codes promotionnels |
+| POST | /api/quote | Devis : `{"plan": "team", "seats": 12, "billing": "yearly", "promo": "LANCEMENT10"}` |

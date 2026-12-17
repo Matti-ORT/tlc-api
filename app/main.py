@@ -6,7 +6,7 @@ import sys
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
-from app.pricing import PLANS, PROMO_CODES, QuoteError, compute_quote
+from app.pricing import PLANS, PROMO_CODES, QuoteError, apply_promo, compute_quote
 
 APP_VERSION = os.environ.get("APP_VERSION", "dev")
 APP_ENV = os.environ.get("APP_ENV", "local")
@@ -61,6 +61,7 @@ def list_promos() -> list[dict]:
 def quote(req: QuoteRequest) -> dict:
     try:
         q = compute_quote(req.plan, req.seats, req.billing)
+        q = apply_promo(q, req.promo)
     except QuoteError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     return {
